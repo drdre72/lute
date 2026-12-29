@@ -55,9 +55,17 @@ public struct InventorySlot
 /// Component-based inventory. 30 slots, 500 stack per slot.
 /// Attach to any GameObject (player or NPC).
 /// </summary>
+#if LUTE_BROWSER
+// Browser/headless storage uses precisely the same inventory operations.
+public sealed class LuteInventory
+#else
 public sealed class LuteInventory : Component
+#endif
 {
-	[Property] public int SlotCount { get; set; } = ItemDefs.MaxSlots;
+	#if !LUTE_BROWSER
+	[Property]
+#endif
+	public int SlotCount { get; set; } = ItemDefs.MaxSlots;
 
 	public InventorySlot[] Slots { get; private set; }
 
@@ -67,12 +75,17 @@ public sealed class LuteInventory : Component
 	public int[] Hotbar { get; private set; } = { 0, 1, 2, 3, 4, 5 };
 
 	/// <summary> Currently selected hotbar slot (0-5). </summary>
-	[Property] public int SelectedHotbarSlot { get; set; } = 0;
+	#if !LUTE_BROWSER
+	[Property]
+#endif
+	public int SelectedHotbarSlot { get; set; } = 0;
 
+#if !LUTE_BROWSER
 	protected override void OnStart()
 	{
 		EnsureSlots();
 	}
+#endif
 
 	/// <summary>
 	/// Lazily initialize the Slots array. Safe to call multiple times.

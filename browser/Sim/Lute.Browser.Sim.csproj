@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <DefineConstants>$(DefineConstants);LUTE_BROWSER</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../sbox/code/Lute.Core/Lute.Core.csproj" />
+    <!-- Source links, NOT copies or reimplementations. S&Box still builds these files. -->
+    <Compile Include="../../sbox/code/Items/ItemDefs.cs" Link="Shared/ItemDefs.cs" />
+    <Compile Include="../../sbox/code/Items/LuteInventory.cs" Link="Shared/LuteInventory.cs" />
+    <Compile Include="../../sbox/code/Crafting/CraftingBench.cs" Link="Shared/CraftingBench.cs" />
+    <Compile Include="../../sbox/code/Building/SettlementNeed.cs" Link="Shared/SettlementNeed.cs" />
+    <Compile Include="../../sbox/code/Building/BrickSlot.cs" Link="Shared/BrickSlot.cs" />
+    <Compile Include="../../sbox/code/NPC/GodTraits.cs" Link="Shared/GodTraits.cs" />
+  </ItemGroup>
+</Project>

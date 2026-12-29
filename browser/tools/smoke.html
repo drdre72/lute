@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Lute Wasm smoke</title>
+<pre id="result">Loading</pre>
+<script type="module">
+try {
+  const {dotnet} = await import('./_framework/dotnet.js');
+  const {getAssemblyExports,getConfig,runMain} = await dotnet.create();
+  const api=(await getAssemblyExports(getConfig().mainAssemblyName)).Lute.Browser.Program;
+  await runMain();
+  const a=JSON.parse(api.Reset());
+  const b=JSON.parse(api.Advance(100));
+  const c=JSON.parse(api.RequestCottage());
+  const d=JSON.parse(api.DepleteWood());
+  if(a.tick!==0||b.tick!==100||!b.audit.ok||c.needs.length+c.jobs.length!==4||d.sources.wood.n!==0||!d.audit.ok)throw Error('WASM state or audit mismatch');
+  document.getElementById('result').textContent='LUTE_WASM_SMOKE_PASS';
+} catch(e){ document.getElementById('result').textContent='LUTE_WASM_SMOKE_FAIL '+e; }
+</script>
