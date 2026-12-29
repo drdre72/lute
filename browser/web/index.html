@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161e19"><title>Lute — Village Test</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="game">
+<canvas id="scene" aria-label="Interactive 3D settlement"></canvas><div id="labels"></div>
+<header class="top"><div class="brand"><span class="crest">L</span><div><h1>LUTE</h1><small>Village test · C# / WebAssembly</small></div></div><div id="resources" class="resources"></div><div class="clock"><span class="sun">☀</span><div><strong id="time">00:00</strong><small id="day">Day 1</small></div></div></header>
+<aside class="left glass"><div class="panel-title"><div><span class="overline">SETTLEMENT</span><h2>Founding village</h2></div><span class="live" id="live">Running</span></div><div class="stats"><div><strong id="population">10</strong><small>Villagers</small></div><div><strong id="homes">0</strong><small>Housing</small></div><div><strong id="completed">0/3</strong><small>Projects</small></div></div><div class="section-heading"><h3>Construction</h3><button id="add" class="subtle" title="Request another cottage">+ Cottage</button></div><div id="projects" class="projects"></div><div class="section-heading"><h3>Resources in world</h3></div><div id="sources"></div><button id="deplete" class="secondary full">Test wood depletion</button><div class="audit"><span class="audit-dot"></span><span id="audit">Material ledger balanced</span></div></aside>
+<aside class="right glass"><div class="tabs"><button class="active" id="villagerTab">Villagers</button><button id="logTab">Event log</button></div><div id="villagers"></div><div id="events" hidden></div><div class="inspector" id="inspector"><span class="overline">INSPECTOR</span><h3>Select a villager</h3><p>Click a character in the world or choose one above to inspect their work.</p></div></aside>
+<div class="view-status"><span id="modeLabel">Overseer view</span><span id="pieces">0 pieces placed</span></div>
+<div id="crosshair" hidden>+</div>
+<div class="bottom"><div class="controls glass"><button id="pause" aria-label="Pause simulation">Ⅱ</button><div class="speed" aria-label="Simulation speed"><button data-speed="1">1×</button><button data-speed="4" class="active">4×</button><button data-speed="12">12×</button><button data-speed="30">30×</button></div><button id="step" title="Advance one tick">Step</button><button id="reset" title="Restart the deterministic run">Reset</button></div><div class="controls glass"><button id="view" class="primary">Enter village</button><button id="center" title="Reset camera">Center</button><button id="toggleLabels">Labels</button></div></div>
+<div id="hint" class="hint">Drag to orbit · Scroll to zoom · Click villagers to inspect</div>
+<div id="notice" class="notice" hidden></div><div id="webglError" hidden>This browser could not initialize WebGL. The simulation controls and ledger remain available.</div>
+</main><script src="view.js"></script><script type="module" src="bridge.mjs"></script>
+</body></html>

@@ -1,0 +1,62 @@
+name: Lute browser migration gate
+on:
+  pull_request:
+    paths:
+      - 'browser/**'
+      - 'sbox/code/Lute.Core/**'
+      - 'sbox/code/Items/**'
+      - 'sbox/code/Crafting/**'
+      - '.github/workflows/lute-browser-port.yml'
+  push:
+    branches: ['browser/core-port']
+permissions:
+  contents: read
+concurrency:
+  group: lute-browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Install browser toolchain
+        run: dotnet workload install wasm-tools
+      - name: Native invariant suite and WebAssembly publish
+        run: bash browser/tools/build.sh
+      - name: Exercise compiled .NET in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp browser/tools/smoke.html browser/out/site/smoke.html
+          python3 -m http.server 8080 --directory browser/out/site >/tmp/lute-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; rm -f browser/out/site/smoke.html' EXIT
+          for i in {1..20}; do curl -fsS http://localhost:8080/smoke.html >/dev/null && break; sleep 1; done
+          timeout 90 google-chrome --headless --no-sandbox --disable-dev-shm-usage --disable-gpu --virtual-time-budget=45000 --dump-dom http://localhost:8080/smoke.html > /tmp/lute-smoke.html
+          cat /tmp/lute-smoke.html
+          grep -F '>LUTE_WASM_SMOKE_PASS</pre>' /tmp/lute-smoke.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lute-browser-wasm
+          path: browser/out/site
+          retention-days: 3
+          if-no-files-found: error
+  recover-asset-metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover existing historical asset for inspection only
+        run: |
+          git fetch --no-tags --depth=1 --filter=blob:none origin bfbaa294df6b52a407f7c9ff78e352c02e020bfd
+          python3 browser/tools/recover_alice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lute-alice-metadata
+          path: browser/assets-local/alice-report.json
+          retention-days: 3
+          if-no-files-found: error

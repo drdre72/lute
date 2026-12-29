@@ -173,6 +173,7 @@ public enum BenchType
 	Smelter,      // Smith crafts ingots here
 }
 
+#if !LUTE_BROWSER
 /// <summary>
 /// Component for a crafting bench. NPCs interact with it to craft items.
 /// Has a crafting queue with a timer.
@@ -280,3 +281,5 @@ public sealed class CraftingBench : Component
 		_userInventory = null;
 	}
 }
+
+#endif
