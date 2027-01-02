@@ -3,14 +3,21 @@
 <script type="module">
 try {
   const {dotnet} = await import('./_framework/dotnet.js');
-  const {getAssemblyExports,getConfig,runMain} = await dotnet.create();
+  const {getAssemblyExports,getConfig,runMain}=await dotnet.create();
   const api=(await getAssemblyExports(getConfig().mainAssemblyName)).Lute.Browser.Program;
   await runMain();
-  const a=JSON.parse(api.Reset());
-  const b=JSON.parse(api.Advance(100));
-  const c=JSON.parse(api.RequestCottage());
-  const d=JSON.parse(api.DepleteWood());
-  if(a.tick!==0||b.tick!==100||!b.audit.ok||c.needs.length+c.jobs.length!==4||d.sources.wood.n!==0||!d.audit.ok)throw Error('WASM state or audit mismatch');
+  const a=JSON.parse(api.Reset()),b=JSON.parse(api.Advance(100)),c=JSON.parse(api.RequestCottage()),d=JSON.parse(api.DepleteWood());
+  if(a.tick!==0||b.tick!==100||!b.audit.ok||c.needs.length+c.jobs.length!==4||d.sources.wood.n!==0||!d.audit.ok)throw Error('B1 mismatch');
+  let state=JSON.parse(api.ResetPlayer());state=JSON.parse(api.AdvancePlayer(100));
+  const act=(action,target,n=1)=>{const result=JSON.parse(api.PlayerAct(state.player.lastCommand+1,action,target,n));state=result.state;if(!result.ok)throw Error(result.message);};
+  act('buy','market',2);
+  const target=state.offer.target;
+  act('travel',target);
+  for(let i=0;i<50&&state.player.traveling;i++)state=JSON.parse(api.AdvancePlayer(1));
+  act('deliver',target,2);
+  if(state.player.contribution!==2||state.player.inventory.brick!==0||state.player.credits!==16||!state.audit.ok)throw Error('Player delivery mismatch');
+  const batch=JSON.parse(api.BatchPlayer(1000));
+  if(batch.executed!==1000||batch.state.tick!==state.tick+1000||!batch.state.audit.ok)throw Error('Batch mismatch');
   document.getElementById('result').textContent='LUTE_WASM_SMOKE_PASS';
 } catch(e){ document.getElementById('result').textContent='LUTE_WASM_SMOKE_FAIL '+e; }
 </script>

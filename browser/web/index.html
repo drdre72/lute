@@ -3,7 +3,7 @@
 <body>
 <main id="game">
 <canvas id="scene" aria-label="Interactive 3D settlement"></canvas><div id="labels"></div>
-<header class="top"><div class="brand"><span class="crest">L</span><div><h1>LUTE</h1><small>Village test · C# / WebAssembly</small></div></div><div id="resources" class="resources"></div><div class="clock"><span class="sun">☀</span><div><strong id="time">00:00</strong><small id="day">Day 1</small></div></div></header>
+<header class="top"><div class="brand"><span class="crest">L</span><div><h1>LUTE</h1><small>Village test · C# / WebAssembly · <a href="player.html" style="color:inherit">Play village</a></small></div></div><div id="resources" class="resources"></div><div class="clock"><span class="sun">☀</span><div><strong id="time">00:00</strong><small id="day">Day 1</small></div></div></header>
 <aside class="left glass"><div class="panel-title"><div><span class="overline">SETTLEMENT</span><h2>Founding village</h2></div><span class="live" id="live">Running</span></div><div class="stats"><div><strong id="population">10</strong><small>Villagers</small></div><div><strong id="homes">0</strong><small>Housing</small></div><div><strong id="completed">0/3</strong><small>Projects</small></div></div><div class="section-heading"><h3>Construction</h3><button id="add" class="subtle" title="Request another cottage">+ Cottage</button></div><div id="projects" class="projects"></div><div class="section-heading"><h3>Resources in world</h3></div><div id="sources"></div><button id="deplete" class="secondary full">Test wood depletion</button><div class="audit"><span class="audit-dot"></span><span id="audit">Material ledger balanced</span></div></aside>
 <aside class="right glass"><div class="tabs"><button class="active" id="villagerTab">Villagers</button><button id="logTab">Event log</button></div><div id="villagers"></div><div id="events" hidden></div><div class="inspector" id="inspector"><span class="overline">INSPECTOR</span><h3>Select a villager</h3><p>Click a character in the world or choose one above to inspect their work.</p></div></aside>
 <div class="view-status"><span id="modeLabel">Overseer view</span><span id="pieces">0 pieces placed</span></div>
@@ -13,3 +13,4 @@
 <div id="notice" class="notice" hidden></div><div id="webglError" hidden>This browser could not initialize WebGL. The simulation controls and ledger remain available.</div>
 </main><script src="view.js"></script><script type="module" src="bridge.mjs"></script>
 </body></html>
+
