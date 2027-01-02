@@ -16,7 +16,7 @@ namespace Lute.Browser.Sim;
 // Native and browser hosts use the same linked recipe, item, inventory and need definitions.
 // World units at the shared-core boundary are inches, X/Y horizontal and Z up.
 // The presentation snapshot is meters, X/Z horizontal and Y up.
-public sealed class VillageSimulation
+public sealed partial class VillageSimulation
 {
     public const double Dt = .2;
     public static readonly ItemType[] Materials = [ItemType.Wood, ItemType.Clay, ItemType.Straw, ItemType.Stone, ItemType.Brick, ItemType.Plank];
@@ -383,15 +383,17 @@ public sealed class VillageSimulation
             }
         }
         Reconcile();
+        StepPlayer();
     }
     public sealed record LedgerRow(string Material,int Total,int Expected,bool Ok);
     public LedgerRow[] Audit()=>Materials.Select(m=>{
-        int actual=_stock.CountItem(m)+(_sources.TryGetValue(m,out var s)?s.Quantity:0)+_embedded[m]+_sites.Sum(s=>s.Materials.CountItem(m))+_workers.Sum(a=>a.Inventory.CountItem(m));
+        int actual=_stock.CountItem(m)+(_sources.TryGetValue(m,out var s)?s.Quantity:0)+_embedded[m]+_sites.Sum(s=>s.Materials.CountItem(m))+_workers.Sum(a=>a.Inventory.CountItem(m))+PlayerMaterial(m);
         int expected=_initial[m]-_lost[m]-_transformedIn[m]+_transformedOut[m];
         return new LedgerRow(Key(m),actual,expected,actual==expected);
     }).ToArray();
     public void VerifyInvariants()
     {
+        VerifyPlayer();
         if(Audit().Any(r=>!r.Ok))throw new InvalidOperationException("Material conservation failed");
         foreach(var site in _sites)
         {
@@ -427,3 +429,4 @@ public sealed class VillageSimulation
         return JsonSerializer.Serialize(state);
     }
 }
+

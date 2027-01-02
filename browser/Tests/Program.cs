@@ -40,3 +40,6 @@ Require(fault.Completed<3,"Depleted wood produced phantom completion");
 Require(fault.Audit().All(r=>r.Ok),"Fault conservation");
 var fresh=new VillageSimulation();Require(fresh.Tick==0&&fresh.Housing==0&&fresh.Projects==0,"Reset leaked state");
 Console.WriteLine("PASS: production recipe source linkage, inventory limits, shared core geometry/DAG, deterministic replay, expansion, material conservation, depletion, reset");
+
+
+PlayerLoopTests.Run();
